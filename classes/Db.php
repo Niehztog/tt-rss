@@ -11,7 +11,10 @@ class Db {
 		ORM::configure('return_result_sets', true);
 
 		if (Config::get(Config::DB_TYPE) == "mysql") {
-			ORM::configure('driver_options', [PDO::MYSQL_ATTR_INIT_COMMAND => "SET NAMES " . Config::get(Config::MYSQL_CHARSET)]);
+			$init_command = PHP_VERSION_ID >= 80400
+				? Pdo\Mysql::ATTR_INIT_COMMAND
+				: PDO::MYSQL_ATTR_INIT_COMMAND;
+			ORM::configure('driver_options', [$init_command => "SET NAMES " . Config::get(Config::MYSQL_CHARSET)]);
 		}
 	}
 
